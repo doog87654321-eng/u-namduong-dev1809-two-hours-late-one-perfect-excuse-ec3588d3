@@ -16,6 +16,7 @@ LINE = (
 
 MAX_CHARS = 200
 MAX_WORDS = 40
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def normalize(text: str) -> str:
@@ -39,8 +40,8 @@ def validate(text: str) -> str:
 
 def main() -> None:
     entry = validate(LINE)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(entry)
 
 
